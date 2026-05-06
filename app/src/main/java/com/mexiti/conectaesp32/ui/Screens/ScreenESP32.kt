@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -183,6 +184,32 @@ fun  BluetoothEsp32Screen(
                 is ConnectionState.Error -> Text("Estado: Error - ${state.message}", color = MaterialTheme.colorScheme.error)
                 is ConnectionState.Disconnected -> Text("Estado: Desconectado")
             }
+
+            if (connectionState is ConnectionState.Connected) {
+                Text("Control de Sistema:", style = MaterialTheme.typography.titleLarge)
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = { bluetoothVM.sendRawChar('1') },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
+                    ) {
+                        Text("ACTIVAR LED (TEMP)")
+                    }
+
+                    Button(
+                        onClick = { bluetoothVM.sendRawChar('0') },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF5252))
+                    ) {
+                        Text("APAGAR TODO")
+                    }
+                }
+            }
+
 
             OutlinedTextField(
                 value = messageToSendInput,

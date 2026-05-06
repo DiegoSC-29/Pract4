@@ -63,4 +63,8 @@ class BluetoothViewModel(application: Application): AndroidViewModel(application
         Log.d("BluetoothViewModel", "ViewModel cleared")
     }
 
+    fun sendRawChar(char: Char) {
+        sendMessage(char.toString().trim())
+    }
+
 }
